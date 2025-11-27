@@ -8,24 +8,24 @@
             Padding="30,0"
             Spacing="25">
             <Image
-                Source="coding1.jpg"
+                Source="download1.png"
                 HeightRequest="185"
                 Aspect="AspectFit"
-                SemanticProperties.Description="a girl coding on her laptop" />
+                SemanticProperties.Description="shopping bags" />
 
             <Label
-                Text="Hello, World!"
+                Text="Welcome!"
                 Style="{StaticResource Headline}"
                 SemanticProperties.HeadingLevel="Level1" />
 
             <Label
-                Text="Welcome to my app!"
+                Text="Simplify your shopping experience!"
                 Style="{StaticResource SubHeadline}"
                 SemanticProperties.HeadingLevel="Level2" />
 
             <!--<Button
                 x:Name="CounterBtn"
-                Text="Click me" 
+                Text="Start" 
                 SemanticProperties.Hint="Counts the number of times you click"
                 Clicked="OnCounterClicked"
                 HorizontalOptions="Fill" /> -->
