@@ -12,6 +12,12 @@ public partial class ListPage : ContentPage
     {
         var slist = (ShopList)BindingContext;
         slist.Date = DateTime.UtcNow;
+        Shop selectedShop = (ShopPicker.SelectedItem as Shop);
+        // Verificam sa nu fie null (daca utilizatorul nu a ales nimic)
+        if (selectedShop != null)
+        {
+            slist.ShopID = selectedShop.ID;
+        }
         await App.Database.SaveShopListAsync(slist);
         await Navigation.PopAsync();
     }
@@ -22,10 +28,9 @@ public partial class ListPage : ContentPage
         //await App.Database.DeleteShopListAsync(slist);
         //await Navigation.PopAsync();
 
-        // 1. Verifică dacă un produs a fost selectat în ListView
         var selectedProduct = listView.SelectedItem as Product;
 
-        // 2. Preia ID-ul listei curente (pe care o editezi) din BindingContext
+        // Preia ID-ul listei curente din BindingContext
         var currentShopList = BindingContext as ShopList;
 
         if (selectedProduct == null || currentShopList == null)
@@ -35,10 +40,10 @@ public partial class ListPage : ContentPage
             return;
         }
 
-        // 3. Execută ștergerea legăturii (ListProduct) din baza de date
+        // Execută ștergerea legăturii (ListProduct) din baza de date
         await App.Database.DeleteListProductAsync(currentShopList.ID, selectedProduct.ID);
 
-        // 4. Reîmprospătează lista de produse afișate
+        // Reîmprospătează lista de produse afișate
         listView.ItemsSource = await App.Database.GetListProductsAsync(currentShopList.ID);
 
         // (Opțional) Deselectează elementul pentru a preveni ștergeri accidentale
@@ -61,6 +66,18 @@ public partial class ListPage : ContentPage
         base.OnAppearing();
 
         var shopl = (ShopList)BindingContext;
+
+        var items = await App.Database.GetShopsAsync();
+        ShopPicker.ItemsSource = (System.Collections.IList)items;
+        ShopPicker.ItemDisplayBinding = new Binding("ShopDetails");
+
+        if (shopl.ShopID != 0)
+        {
+            // Cautam in lista 'items' magazinul care are acelasi ID cu cel din lista de cumparaturi
+            var selectedShop = items.FirstOrDefault(s => s.ID == shopl.ShopID);
+
+            ShopPicker.SelectedItem = selectedShop;
+        }
 
         listView.ItemsSource = await App.Database.GetListProductsAsync(shopl.ID);
     }

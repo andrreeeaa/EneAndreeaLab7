@@ -12,7 +12,8 @@
 <local:ValidationBehaviour /> 
 </Editor.Behaviors> 
 </Editor>
-            
+        <Picker x:Name="ShopPicker" Title="Enter Shop Name" ItemDisplayBinding="{Binding ShopName}"
+        SelectedItem="{Binding Shop}"/>
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
